@@ -130,7 +130,12 @@
   <div><h2>Hi, I’m<br>Manan<span>.</span></h2>
    <p>I’m a data analyst and automation developer. I like to start with the part of someone’s job that takes longer than it should.</p>
    <p>Sometimes that means tracing a number back to its source. Sometimes it means building a dashboard, automating an approval, or creating an AI app that helps someone find an answer.</p>
-   <a class="pill pink" href="profile.html">View profile <svg class="icon up"><use href="#arrow"/></svg></a>
+   <div class="profile-actions">
+    <a class="pill pink" href="profile.html">View profile <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="pill resume" href="MananNegi-Resume.pdf" download="MananNegi-Resume.pdf" aria-label="Download resume (PDF)">Resume
+     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    </a>
+   </div>
   </div>
  </div>
  <div class="wrap skills">
@@ -150,17 +155,7 @@
   <div class="wave south" aria-hidden="true"></div>
  </div>
  <div class="wrap controls">
-
   <button id="viewPhoto" hidden>Open photo ↗</button>
-  <button id="manage" aria-expanded="false" aria-controls="photo-editor" hidden>Manage photos</button>
- </div>
- <div id="photo-editor" class="wrap" hidden>
-  <div id="editGrid"></div><div class="photo-tools">
-   <button id="choosePhotos" class="pill">Add photos ＋</button>
-   <input type="file" id="photoFiles" hidden accept="image/jpeg,image/png,image/webp,image/avif" multiple>
-   <button id="saveGallery" hidden>Export gallery ↓</button>
-  </div>
-  <p id="galleryStatus" role="status">Local preview only. Add your photos, then export the gallery to include it on your site.</p>
  </div>
 </section>
 <section class="wrap lab" id="lab">

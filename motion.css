@@ -61,7 +61,6 @@ main h2 [data-shape="A"]{--accent:var(--sun)}
 .intro h2{font-size:min(20.8vw,356px);margin-bottom:.24em}
 .intro h2 .type-line:first-child{font-size:.87em}
 .intro p{margin:1em auto 0;max-width:35em;font-weight:490;font-size:clamp(17px,1.5vw,27px)}
-.intro .pill{margin-inline:auto}
 .portrait{width:min(78%,950px);overflow:hidden;border-radius:24px}
 .portrait img{aspect-ratio:2.5;object-position:50% 40%}
 .skills{padding-bottom:2vw}
@@ -90,7 +89,7 @@ footer .signature{max-width:45%}
 }
 @media(max-width:360px){footer{gap:14px}footer .wordmark{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.scene{transform:none!important}}
-@media print{#loader,header,.controls,#photo-editor{display:none}}
+@media print{#loader,header,.controls{display:none}}
 /* Hero and the work grid share the same viewport until the last scroll sample. */
 .scrub #home{position:relative;z-index:2;pointer-events:none;height:calc(100svh + var(--travel))}
 .scrub .hero{pointer-events:auto}
@@ -153,9 +152,6 @@ footer .signature{max-width:45%}
 .controls:not(:has(button:not([hidden]))){display:none}
 
 
-#editGrid:not(:empty){margin-bottom:24px}
-#photo-editor{padding:22px}
-#manage{color:var(--violet)}
 #lab{padding-top:max(95px,6vw)}
 @media(max-width:800px){.album{height:clamp(420px,76svh,800px);--band:clamp(84px,18vw,146px)}.journey-title h2{font-size:13.5vw}.wrap.journey-title{padding-top:100px}}
 @media(max-height:550px) and (orientation:landscape){.album{height:105svh;--band:24svh}}

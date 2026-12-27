@@ -52,7 +52,7 @@ links.forEach((link,i)=>{
   if(i===1){item=$('.projects .p0').cloneNode(true);item.removeAttribute('data-demo');item.tabIndex=-1;item.inert=true}
   else{
    item=new Image();item.alt='';
-   item.src=['assets/room.webp','','assets/solo.webp',$('#photos img')?.src||'assets/room.webp','assets/game.png','assets/icon.svg'][i];
+   item.src=['assets/room.webp','','assets/solo.webp',window.journeyPhotos?.[0]?.src||'assets/room.webp','assets/game.png','assets/icon.svg'][i];
    if(i===2)item.style.objectPosition='58% center';
    if(i===4)item.style.objectPosition='left center';
   }

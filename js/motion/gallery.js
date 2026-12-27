@@ -3,7 +3,7 @@
 const {config:c,on}=M,album=$('.album'),track=$('#photos'),open=$('#viewPhoto');
 const mod=(n,w)=>(n%w+w)%w;
 const texts=['MANAN NEGI • DATA ANALYST • POWER BI • SQL • PYTHON • AUTOMATION • AI • ','MY JOURNEY • PEOPLE • PLACES • PROJECTS • EXPERIENCES • MEMORIES • LEARNING • BUILDING • '];
-let waves=[],entries=[],panels=[],version=0,offset=0,period=0,closest=0,press,drift=0,hover=false,rate=1,viewPhoto;
+let waves=[],entries=[],panels=[],offset=0,period=0,closest=0,press,drift=0,hover=false,rate=1,viewPhoto;
 const regions=all('.wave');
 function ribbons(){
  waves=regions.map((el,i)=>{
@@ -49,26 +49,32 @@ function build(reset=false){
  const cycle=widths.reduce((a,v)=>a+v,0),reps=Math.ceil((w+Math.max(...widths)+1)/cycle);
  for(let j=0;j<reps;j++)list.forEach((p,i)=>{
   const button=document.createElement('div'),img=new Image();
-  button.className='slide';button.style.width=widths[i]+'px';button.dataset.index=p.index??0;
+  button.className='slide';button.style.width=widths[i]+'px';button.dataset.index=i;
   if(empty)img.style.objectPosition=['67% 50%','56% 50%','18% 65%'][i];
   img.alt=p.caption||'Journey photograph '+(i+1);img.draggable=false;img.src=p.src;
   if(j)button.setAttribute('aria-hidden','true');
   button.append(img);track.append(button);
-  panels.push({button,left:period,width:widths[i],index:p.index??0});period+=widths[i];
+  panels.push({button,left:period,width:widths[i],index:i});period+=widths[i];
  });
  offset=reset?(widths[0]-w)/2:ratio*period;
  place();M.refresh();
 }
-M.album=async(items,view)=>{
- const generation=++version;viewPhoto=view;
- if(!period)build(true);
- const loaded=await Promise.all(items.map(async(p,index)=>{
+M.album=async(items=[],view)=>{
+ viewPhoto=view;
+ // Defer full-size photos until the visitor approaches Journey.
+ if(items.length)await new Promise(resolve=>{
+  const near=new IntersectionObserver(records=>{
+   if(records.some(r=>r.isIntersecting)){near.disconnect();resolve()}
+  },{rootMargin:'100% 0px'});
+  near.observe(album);M.cleanup(()=>near.disconnect());
+ });
+ const loaded=await Promise.all(items.map(async p=>{
   const img=new Image();img.src=p.src;
   try{await img.decode()}catch{if(!img.naturalWidth)return null}
-  return {...p,index,ratio:img.naturalWidth/img.naturalHeight};
+  return {...p,ratio:img.naturalWidth/img.naturalHeight};
  }));
- if(version!==generation)return;
  entries=loaded.filter(Boolean);drift=0;press=null;build(true);
+ return entries;
 };
 open.onclick=()=>{if(entries.length)viewPhoto(closest)};
 on(track,'pointerenter',e=>hover=e.pointerType==='mouse');

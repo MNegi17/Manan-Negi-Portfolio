@@ -85,28 +85,14 @@ header>*{pointer-events:auto}
 #screen .n2{animation-delay:.65s}#screen .n3{animation-delay:1s}
 #screen .bubble{animation:frame-in .66s .45s var(--sweep) both}
 @keyframes frame-in{from{scale:.75;opacity:0;rotate:-7deg}}
-.transport,.photo-tools{display:flex;align-items:center;justify-content:center;gap:1em;flex-wrap:wrap}
-.transport{padding:0 5% 3%;flex-wrap:nowrap;gap:4px}
-.transport button,.photo-tools button,#editGrid button{min-width:44px;min-height:44px}
-.transport button{padding:0 8px}
+.transport{display:flex;align-items:center;justify-content:center;padding:0 5% 3%;gap:4px}
+.transport button{min-width:44px;min-height:44px;padding:0 8px}
 #tryDemo{margin-left:auto;color:var(--sun)}
 #journey .sect-head{align-items:center}
-#editGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
-#editGrid figure{margin:0;min-width:0;position:relative}
-#editGrid figure img{width:100%;aspect-ratio:1.22;object-fit:cover;border-radius:14px;transition:scale .48s var(--sweep)}
-#editGrid .photo{display:block;width:100%;overflow:hidden;border-radius:14px}
-#editGrid .photo:hover img{scale:1.05}
-#editGrid figcaption{overflow-wrap:anywhere;font-weight:700;margin-top:10px}
-#editGrid figure button.remove{position:absolute;top:10px;right:10px;color:var(--cream);background:var(--ink);border-radius:50%;font-size:24px}
-#editGrid:empty{display:none}
-#photo-editor{background:#ede6ff;padding:40px 18px;text-align:center;border-radius:18px;margin-top:1.3em}
-#choosePhotos{background:var(--ink);color:var(--cream)}
-#galleryStatus{font-size:15px;margin:14px auto 0;max-width:38em}
 #viewer img{max-height:70dvh;margin:auto;object-fit:contain}
 #caption{padding:16px;text-align:center;overflow-wrap:anywhere}
 @media(max-width:950px){
  #menu a:after{display:none}
- #editGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
  #screen{display:block;padding:28px 20px}
  #screen .poster{width:min(84%,310px);margin:0 auto 24px}
  .hero-copy p{max-width:21em}
@@ -123,7 +109,6 @@ header>*{pointer-events:auto}
  header{padding:22px 5%}
 }
 @media(max-width:600px){
- #editGrid{grid-template-columns:1fr}
  .transport{font-size:14px}
  .transport button{padding-inline:4px}
  footer nav{flex-wrap:wrap;gap:13px}

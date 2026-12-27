@@ -1,0 +1,30 @@
+name: Update Journey photos
+on:
+  push:
+    branches: [main]
+    paths: ['photos/**', 'scripts/gallery.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: journey-gallery
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Refresh the photo list
+        run: |
+          node scripts/gallery.mjs
+          git add -- gallery.js
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh Journey photo list" -- gallery.js
+            git push origin HEAD:main
+          fi
