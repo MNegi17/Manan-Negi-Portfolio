@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#220942">
+<meta name="robots" content="noindex">
+<script src="js/pages.js" defer></script>
+<title>Manan’s Bug Run • 404 Arcade</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#220942;--cream:#fff7df;--pink:#ffaded;--gold:#ffcf36;color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--cream);font:600 16px/1.3 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+main{width:min(1060px,100%);min-width:0}
+header,.stats,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin:0 2px 16px;font-weight:900;font-size:clamp(11px,2.6vw,14px);letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:8px}
+.mark{background:var(--gold);color:var(--ink);padding:5px 10px 6px;border-radius:13px 13px 13px 2px;transform:rotate(-6deg);font:1000 23px/1 Arial,sans-serif;letter-spacing:-.1em}
+.error{color:var(--pink)}
+.arena{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 0 0 3px var(--cream);isolation:isolate;background:#bfadff}
+canvas{display:block;width:100%;height:auto}
+button{font:inherit;font-weight:900;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #6cebf4;outline-offset:3px}
+button:active{transform:translateY(3px)}
+.stats{position:absolute;top:0;left:0;right:0;padding:clamp(7px,1.8vw,17px);color:var(--ink);font-size:clamp(11px,2.6vw,15px);gap:5px;font-weight:900;font-variant-numeric:tabular-nums}
+.stats>div{display:flex;align-items:center;gap:clamp(7px,2vw,20px);padding-left:4px}
+#health{letter-spacing:.04em;color:#a10045;font-size:clamp(15px,4.3vw,23px)}
+#pause{width:44px;height:44px;color:var(--cream);background:var(--ink);border-radius:50%;font-size:18px}
+#pause:disabled{visibility:hidden}
+#launch{position:absolute;top:44%;left:50%;translate:-50% -50%;font-size:clamp(14px,2.4vw,20px);padding:10px 24px;min-height:46px;border-radius:50px;border:3px solid var(--ink);box-shadow:0 4px var(--ink);background:var(--cream);white-space:nowrap}
+.actions{margin-top:19px;gap:15px}
+.actions button{border-radius:18px;flex:1;min-height:62px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(16px,3.8vw,22px);letter-spacing:-.025em;background:var(--pink);box-shadow:inset 0 -5px #29065137}
+.actions #zap{background:var(--gold)}
+.actions svg{width:25px;height:25px;fill:currentColor}
+kbd{font:700 12px system-ui;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px}
+footer{margin:16px 0 0;font-size:clamp(12px,2.7vw,14px);font-weight:500;flex-wrap:wrap;color:#e4d3fa}
+footer b{color:var(--cream)}
+footer a{color:var(--gold);padding:8px 0}
+[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:520px){kbd,.shortcut{display:none}}
+@media(max-width:520px){header{margin-bottom:12px}.arena{border-radius:16px}.actions{gap:10px;margin-top:14px}.actions button{min-height:58px}footer{margin-top:12px}.statlabel{font-size:0}.statlabel:before{content:"PTS ";font-size:11px}}
+@media(max-height:550px) and (orientation:landscape){
+ body{padding-top:5px;padding-bottom:5px}
+ main{width:min(100%,(100svh - 80px)*2.5)}
+ header,footer{display:none}.actions{margin-top:10px}.actions button{min-height:48px}.stats{padding:2px 10px}.arena{border-radius:12px}#launch{min-height:44px;padding:5px 18px;font-size:14px}
+}
+</style>
+<main aria-label="Manan's Bug Run">
+  <header><span class="brand"><span class="mark">M</span> MANAN / ARCADE</span><span class="error">404 • PAGE NOT FOUND</span></header>
+  <div class="arena">
+    <canvas id="stage" width="1000" height="440" aria-label="Manan runs through a city of servers. Jump over error blocks and zap approaching bugs."></canvas>
+    <div class="stats">
+      <div><span id="health" aria-label="3 lives">♥♥♥</span><span><span class="statlabel">SCORE </span><span id="points">0000</span></span><span>BEST <span id="best">0000</span></span></div>
+      <button id="pause" aria-label="Pause game" disabled>Ⅱ</button>
+    </div>
+    <button id="launch">Play now ▶</button>
+  </div>
+  <div class="actions">
+    <button id="jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 1l10 10-3 3-5-5v13h-4V9l-5 5Z"/></svg>JUMP <kbd>Space</kbd></button>
+    <button id="zap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 1h10l-7 9h7L5 24l4-10H3Z"/></svg>ZAP <kbd>X</kbd></button>
+  </div>
+  <footer><span id="message" role="status">Jump over errors. Zap flying bugs. <b>Three lives.</b></span><span class="shortcut">P to pause</span><a id="home" href="./index.html#lab">Back to portfolio ↗</a></footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('stage'), c=canvas.getContext('2d');
+const ink='#220942',paper='#fff7df',gold='#ffcf36',pink='#ffaded',mint='#65f5cd';
+const errors=['NULL','API 500','ETL FAIL','BAD JOIN','TIMEOUT','DATA LOSS','SQL LOCK','BAD CSV','NaN','TYPE ERR','DUPES','OOM','HTTP 403','DEADLOCK','BAD DATE','SCHEMA','DIV / 0','KEY ERROR','OFFLINE','#REF!'];
+const fixes=['Check missing fields','Check server logs','Retry the failed step','Check join keys','Inspect slow queries','Restore a backup','Inspect blocked queries','Validate delimiters','Check numeric inputs','Validate field types','Check unique keys','Reduce memory use','Check permissions','Review lock order','Check date formats','Check column changes','Guard the denominator','Check missing keys','Check the connection','Repair the reference'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const TAU=2*Math.PI, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let w,h,floor,px,ratio,mode='ready',time=0,clock=0,dist=0,life=3,score=0,best=0;
+let y=0,vy=0,shield=0,cool=0,flash=0,buffer=0,next=0,count=0,objects=[],bits=[],ray=null,tip='',last=0;
+try{best=Number(localStorage.getItem('manan-bugrun-v1'))||0}catch{}
+if(location.hash==='#arcade')$('home').href='./index.html#universe';
+if(location.protocol!=='file:'&&!location.pathname.endsWith('/404.html'))$('home').href='/';
+function resize(){
+ const old=w,oldX=px,oldH=h,land=matchMedia('(max-height:550px) and (orientation:landscape)').matches;
+ const width=canvas.clientWidth;
+ w=land?1100:clamp(width,370,1060);
+ h=land?440:clamp(Math.round((innerHeight-203)*w/Math.max(width,1)),410,Math.max(450,Math.min(600,w*1.42)));
+ if(!land&&width>650)h=450;
+ floor=h-54;px=Math.min(146,Math.max(65,w*.17));
+ ratio=Math.min(2.5,(devicePixelRatio||1)*width/w);
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+ c.lineCap='round';c.lineJoin='round';
+ if(old){for(const o of objects)o.x=px+(o.x-oldX)*speed()/speed(old);bits=[];ray=null}
+ if(oldH&&mode==='run'&&Math.abs(old-w)>100)pause();
+ draw();
+}
+function paint(fill,line=ink,size=3){
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(line){c.lineWidth=size;c.strokeStyle=line;c.stroke()}
+}
+function box(x,y,a,b,r,col,line=ink,n=3){c.beginPath();c.roundRect(x,y,a,b,r);paint(col,line,n)}
+function oval(x,y,a,b,col,line=ink,n=3,angle=0){c.beginPath();c.ellipse(x,y,a,b,angle,0,TAU);paint(col,line,n)}
+function path(points,fill,line=ink,n=3){
+ c.beginPath();c.moveTo(points[0],points[1]);
+ for(let i=2;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);
+ if(fill)c.closePath();paint(fill,line,n);
+}
+function label(str,x,y,size,color,stroke=0){
+ c.font='1000 '+size+'px "Arial Black",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';
+ if(stroke){c.lineWidth=stroke;c.strokeStyle=ink;c.strokeText(str,x,y)}
+ c.fillStyle=color;c.fillText(str,x,y);
+}
+function star(x,y,r,color){
+ path([x,y-r,x+r*.22,y-r*.22,x+r*.8,y,x+r*.22,y+r*.22,x,y+r,x-r*.22,y+r*.22,x-r*.8,y,x-r*.22,y-r*.22],color,null);
+}
+function sky(){
+ const g=c.createLinearGradient(0,0,0,floor);g.addColorStop(0,'#a496ff');g.addColorStop(.59,'#f3bbee');g.addColorStop(1,'#ffde97');
+ box(0,0,w,h,0,g,null);
+ const sx=w*.8,sy=floor-119;
+ oval(sx,sy,81,81,'#ffdd69',null);
+ for(let i=0;i<4;i++)box(sx-88,sy+15+i*14,175,3+i,0,'#ffbddb',null);
+ for(let i=0;i<14;i++){
+  let x=((i*193+85-dist*.04)%(w+100)+w+100)%(w+100)-50;
+  star(x,67+(i*71)%(floor-130),4+(i%4)*2,paper);
+ }
+ for(let i=0;i<5;i++){
+  const x=((i*249+90-dist*.08)%(w+280)+w+280)%(w+280)-125,r=12+i%3*5,Y=h*(.22+(i%3)*.135);
+  oval(x,Y,r*2.2,r,'#ffefed',null);oval(x+9,Y-r*.6,r*1.3,r*1.25,'#ffefed',null);
+  box(x-3*r,Y,6.5*r,r,9,'#ffefed',null);
+ }
+ for(let layer=0;layer<2;layer++){
+  let d=dist*(layer?.31:.15),width=layer?91:63;
+  for(let i=Math.floor(d/width)-1;i<(w+d)/width+1;i++){
+   const x=i*width-d,height=(layer?30:74)+Math.abs(Math.sin(i*38.4+layer))*(layer?70:80),Y=floor-height;
+   const color=layer?'#593abb':'#a57ae5',edge=layer?'#412585':'#9861d2';
+   box(x,Y,width-5,height+9,6,color,edge,2);
+   if(layer){
+    for(let j=0;j<height-18;j+=22){
+     box(x+8,Y+8+j,width-21,15,4,'#37257e',null);
+     for(let k=0;k<3;k++)oval(x+16+k*8,Y+15+j,2.2,2.2,k===0?mint:'#8873db',null);
+     box(x+54,Y+13+j,15,4,2,'#6950c3',null);
+    }
+   }else for(let j=0;j<height-18;j+=17)box(x+9,Y+j+9,13,7,2,'#d7a9f8',null);
+  }
+ }
+ box(0,floor,w,60,0,ink,null);
+ box(0,floor+2,w,9,0,mint,null);
+ box(0,floor+11,w,5,0,'#168ea4',null);
+ for(let i=-(dist%55);i<w;i+=55)path([i, floor+19,i+12,floor+19,i-6,floor+41,i-18,floor+41],'#49227e',null);
+}
+function player(x,Y,t,running,shoot){
+ const step=running?Math.sin(t*16):0,jump=y>1;
+ oval(x,floor+2,32-y*.09,5,'#23094288',null);
+ c.save();c.translate(x,Y+(jump?0:Math.abs(step)*2));
+ if(shield>0&&Math.floor(shield*10)%2)c.globalAlpha=.55;
+ const skin='#dba0ff',hair='#24123e',shirt='#ba75ff';
+ for(const side of [-1,1]){
+  let dx=side*(jump?18:running?step*18:9),dy=jump?side===1?-12:-3:Math.min(0,step*side)*10;
+  path([side*7,-26,dx*.6+5,-16+dy,dx,-7+dy],null,ink,15);
+  path([side*7,-26,dx*.6+5,-16+dy,dx,-7+dy],null,'#443276',9);
+  box(dx-8,-12+dy,22,12,5,paper);box(dx-7,-6+dy,20,4,1,pink,null);
+ }
+ path([-13,-44,-29,-36+step*7,-32,-26+step*7],null,ink,14);
+ path([-13,-44,-29,-36+step*7,-32,-26+step*7],null,shirt,9);
+ oval(-32,-26+step*7,6,6,skin);
+ box(-22,-53,42,34,11,shirt);
+ label('M',0,-35,17,ink);
+ const arm=shoot?-53:-31-step*7;
+ path([16,-43,24,-35,35,arm],null,ink,15);
+ path([16,-43,24,-35,35,arm],null,shirt,9);
+ oval(36,arm,7,7,skin);box(25,arm-7,8,13,3,mint,ink,2);
+ c.save();c.translate(0,-70);c.rotate(jump?-.08:step*.045);
+ box(-24,-23,51,43,17,skin);
+ // Green visor and purple headphones follow the runner's head tilt.
+ c.beginPath();c.moveTo(-28,-6);c.bezierCurveTo(-32,-45,11,-44,22,-22);
+ c.lineTo(-16,-8);c.lineTo(-21,4);c.closePath();paint(hair);
+ c.beginPath();c.moveTo(-25,-12);c.quadraticCurveTo(0,-33,33,-29);
+ c.quadraticCurveTo(45,-28,31,-18);c.quadraticCurveTo(9,-21,-25,-7);
+ c.closePath();paint('#168658');
+ c.beginPath();c.moveTo(-24,-3);c.quadraticCurveTo(-24,-38,-6,-36);
+ paint(null,ink,8);paint(null,'#9044ba',3);
+ oval(-23,0,11,13,'#41156a');oval(-23,0,6,7,'#461274','#bd5bff',2.6);
+ for(const a of [-3,17]){
+  path([a-4,-7,a,-9,a+4,-8],null,ink,2.3);
+  oval(a,0,3.3,5.1,ink,null);
+  oval(a+1,-2,1.1,1.5,paper,null);
+ }
+ for(let i=-11;i<=18;i+=4){
+  const chin=17-(i-5)**2*.014;
+  path([i,chin,i+1,chin-2],null,'#723384',1.3);
+ }
+ path([5,11,10,13,15,10],null,ink,2.5);
+ c.restore();c.restore();
+}
+function bug(x,Y,t){
+ c.save();c.translate(x,Y);c.rotate(Math.sin(t*5)*.09);
+ const flap=Math.sin(t*28)*.35;
+ oval(-9,-17,10,17,'#e5faff',ink,2.5,-.6+flap);oval(10,-17,10,17,'#e5faff',ink,2.5,.6-flap);
+ for(const i of [-1,1])path([i*10,5,i*22,12,i*24,20],null,ink,3);
+ oval(0,0,23,18,'#ff4b64');oval(13,-5,4,4,ink,null);oval(8,7,4,4,ink,null);
+ for(const a of [-16,-5]){
+  oval(a,-2,6,8,paper,ink,2);oval(a-2,0,2.6,4,ink,null);
+ }
+ path([-22,-11,-13,-7,-3,-11],null,ink,3);path([-14,9,-10,6,-6,9],null,ink,2);
+ c.restore();
+}
+function block(x,i){
+ const width=blockWidth(i),Y=floor-44;
+ for(let j=0;j<3;j++)path([x-27+j*18,Y,x-18+j*18,Y-11,x-9+j*18,Y],gold,ink,2);
+ box(x-width/2,Y,width,44,7,'#fa6851');box(x-width/2+4,Y+4,width-8,26,4,'#ffda58',null);
+ label(errors[i],x,Y+18,14,ink);
+ for(let j=-1;j<=1;j++)box(x+j*11-3,Y+34,6,4,2,ink,null);
+}
+function blockWidth(i){return Math.max(73,errors[i].length*10+17)}
+function draw(){
+ c.save();sky();
+ const active=mode==='run'||mode==='pause',t=active?time:reduced.matches?0:clock;
+ if(!active){
+  const size=Math.min(w*.155,h*.174);
+  label(mode==='ready'?'BUG RUN':'RUN OVER',w/2,h*.266+5,size,ink,8);
+  label(mode==='ready'?'BUG RUN':'RUN OVER',w/2,h*.266,size,mode==='ready'?gold:pink,7);
+  const bx=w*.53;
+  player(px,floor,t,false,false);
+  bug(bx,floor-114+Math.sin(t*4)*7,t);
+  block(w*.82,mode==='ready'?0:count%errors.length);
+  if(w>630){bug(w*.68,floor-80+Math.sin(t*5)*8,t+1);block(w*.36,3)}
+  box(px-38,floor-148,76,25,12,ink,null);label('MANAN',px,floor-135,13,paper);
+  path([px-5,floor-125,px,floor-117,px+5,floor-125],ink,null);
+ }else{
+  player(px,floor-y,t,true,!!ray);
+  for(const o of objects)if(o.air)bug(o.x,bugY(o),time);else block(o.x,o.i);
+  if(ray){
+   const x=px+39,Y=floor-y-53,m=(x+ray.x)/2,n=(Y+ray.y)/2;
+   const bolt=[x,Y,m+7,n-8,m-4,n+9,ray.x,ray.y];
+   path(bolt,null,ink,10);path(bolt,null,gold,6);path(bolt,null,paper,2);
+  }
+  for(const b of bits){
+   c.globalAlpha=clamp(b.ttl*4,0,1);
+   if(b.text)label(b.text,b.x,b.y,19,paper,4);else star(b.x,b.y,b.size,b.color);
+  }
+  c.globalAlpha=1;
+  if(flash>0)box(0,0,w,h,0,'#ff28542b',null);
+  if(mode==='pause'){box(0,0,w,h,0,'#22094280',null);label('PAUSED',w/2,h*.26,Math.min(58,w*.12),paper,6)}
+ }
+ c.restore();
+}
+function speed(width=w){return Math.min(510,235+width*.18+Math.min(110,time*2.9))}
+function bugY(o){return floor-o.alt+Math.sin(time*5+o.i)*13}
+function hud(){
+ $('health').textContent='♥'.repeat(life)+'♡'.repeat(3-life);
+ $('health').setAttribute('aria-label',life+' lives');
+ $('points').textContent=String(score).padStart(4,'0');
+ $('best').textContent=String(best).padStart(4,'0');
+}
+function controls(){
+ $('launch').hidden=mode==='run';$('pause').disabled=mode!=='run';
+ $('launch').textContent=mode==='pause'?'Resume ▶':mode==='over'?'Try again ↻':'Play now ▶';
+ $('message').textContent=mode==='over'?'Score '+score+' · '+tip:mode==='pause'?'Run paused.':mode==='run'?'Jump over errors. Zap bugs before they get past you.':'Jump over errors. Zap flying bugs. Three lives.';
+ hud();draw();
+}
+function start(){
+ if(mode==='run')return;
+ if(mode!=='pause'){
+  time=dist=y=vy=score=shield=flash=cool=buffer=count=0;life=3;next=.38;objects=[];bits=[];ray=null;tip='';
+ }
+ mode='run';last=performance.now();controls();
+}
+function pause(){if(mode==='run'){mode='pause';controls()}}
+function reward(points,x,Y){
+ score+=points;
+ if(score>best){best=score;try{localStorage.setItem('manan-bugrun-v1',String(best))}catch{}}
+ bits.push({x,y:Y,vx:0,vy:-65,ttl:.72,text:'+'+points});hud();
+}
+function burst(x,Y){
+ if(reduced.matches)return;
+ for(let i=0;i<10;i++)bits.push({x,y:Y,vx:Math.sin(i*2.4)*116,vy:Math.cos(i*2.4)*102-55,size:5+i%4,ttl:.38,color:[gold,paper,mint][i%3]});
+}
+function hit(o){
+ if(shield>0)return;
+ shield=1;flash=reduced.matches?0:.12;life--;
+ tip=o.air?'Flying bug got through. Use Zap.':errors[o.i]+' · '+fixes[o.i]+'.';
+ $('message').textContent=tip;hud();
+ if(life<=0){mode='over';controls()}
+}
+function jump(){
+ if(mode!=='run')start();
+ if(y<=0)vy=685;else if(vy<0&&y<62)buffer=.13;
+}
+function zap(){
+ if(mode!=='run')start();
+ if(cool>0)return;
+ cool=.23;
+ const target=objects.find(o=>o.air&&o.x>px-5&&o.x<=w+5);
+ ray={x:target?target.x:Math.min(w,px+220),y:target?bugY(target):floor-y-97,ttl:.13};
+ if(target){
+  objects.splice(objects.indexOf(target),1);
+  burst(ray.x,ray.y);reward(100,clamp(ray.x,44,w-45),ray.y-25);
+ }
+}
+function step(dt){
+ time+=dt;const dx=speed()*dt;dist+=dx;next-=dt;shield-=dt;cool-=dt;flash-=dt;buffer-=dt;
+ if(ray&&(ray.ttl-=dt)<=0)ray=null;
+ vy-=1600*dt;y+=vy*dt;
+ if(y<=0){y=0;vy=buffer>0?685:0;buffer=0}
+ if(next<=0){
+  const air=[false,true,false,true,true,false,false,true][count%8];
+  const i=count===0?0:Math.floor(Math.random()*errors.length);
+  objects.push({air,i,x:w+56,alt:93+Math.random()*72,done:false});
+  next=Math.max(1.04,1.73-time*.022)+(air?0:.09);
+  count++;
+ }
+ for(const o of objects){
+  o.x-=dx;
+  if(o.done)continue;
+  const margin=blockWidth(o.i)/2+14;
+  if(o.air&&o.x<=px+10){o.done=true;hit(o)}
+  else if(!o.air&&Math.abs(o.x-px)<margin&&y<49){o.done=true;hit(o)}
+  else if(!o.air&&o.x<px-margin){o.done=true;reward(50,px+10,floor-y-120)}
+  if(mode!=='run')return;
+ }
+ objects=objects.filter(o=>o.x> -80&&(!o.air||!o.done));
+ for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;if(!b.text)b.vy+=350*dt;b.ttl-=dt}
+ bits=bits.filter(b=>b.ttl>0);
+}
+function loop(now){
+ const dt=Math.min(.064,Math.max(0,(now-last)/1000));last=now;clock+=dt;
+ if(mode==='run'){
+  const steps=Math.ceil(dt*120);
+  for(let i=0;i<steps&&mode==='run';i++)step(dt/steps);
+  draw();
+ }else if(mode!=='pause'&&!reduced.matches)draw();
+ requestAnimationFrame(loop);
+}
+$('launch').onclick=start;$('pause').onclick=pause;
+for(const [id,act] of [['jump',jump],['zap',zap]]){
+ $(id).addEventListener('pointerdown',e=>{if(e.button===0){e.preventDefault();act()}});
+ $(id).onclick=e=>{if(e.detail===0)act()};
+}
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return;
+ if(!['Space','ArrowUp','KeyX','KeyP','Escape'].includes(e.code))return;
+ e.preventDefault();if(e.repeat)return;
+ if(e.code==='KeyP'||e.code==='Escape'){if(mode==='pause')start();else pause()}
+ else if(e.code==='KeyX')zap();else jump();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('blur',pause);window.addEventListener('resize',resize);
+resize();controls();requestAnimationFrame(loop);
+})();
+</script>
+</html>

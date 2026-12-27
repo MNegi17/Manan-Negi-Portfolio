@@ -1,0 +1,16 @@
+# Local testing dependencies and generated canvas renders
+/.qa/
+
+# Private planning notes with contact details
+/Manan-portfolio-direction.md
+
+# Local staging, review captures and artwork drafts
+/production/
+/review/
+/work/
+/Portfolio-guide.md
+/assets/avatar.webp
+/assets/letter.webp
+/assets/studio-tall.webp
+/assets/studio-wide.webp
+/assets/toys.webp
