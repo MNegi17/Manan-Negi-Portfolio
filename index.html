@@ -23,12 +23,11 @@
 <script src="js/motion/type.js" defer></script>
 <script src="js/motion/pointer.js" defer></script>
 <script src="js/motion/projects.js" defer></script>
+<script src="gallery.js" defer></script>
 <script src="js/motion/gallery.js" defer></script>
 <script src="js/motion/menu.js" defer></script>
 <script src="js/motion/universe.js" defer></script>
 <script src="js/pages.js" defer></script>
-<script src="gallery.js" defer></script>
-<script src="journey.js" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
@@ -151,11 +150,8 @@
  </div>
  <div class="album">
   <div class="wave north" aria-hidden="true"></div>
-  <div id="photos" role="group" aria-label="Journey photographs"></div>
+  <div id="photos" role="group" tabindex="0" aria-label="Journey photographs. Use the left and right arrow keys to scroll."></div>
   <div class="wave south" aria-hidden="true"></div>
- </div>
- <div class="wrap controls">
-  <button id="viewPhoto" hidden>Open photo ↗</button>
  </div>
 </section>
 <section class="wrap lab" id="lab">
@@ -228,7 +224,6 @@
  <div id="screen"></div>
  <div class="transport"><button id="prev" aria-label="Previous project">←</button><button id="hold">Pause</button><button id="forward" aria-label="Next project">→</button><button id="tryDemo">Open demo ↗</button></div>
 </dialog>
-<dialog data-lenis-prevent id="viewer" aria-label="Journey photo"><button class="close" aria-label="Close photo">×</button><img alt=""><div id="caption"></div><div class="transport"><button id="older" aria-label="Previous photo">←</button><button id="later" aria-label="Next photo">→</button></div></dialog>
 <dialog data-lenis-prevent id="panel" aria-labelledby="panel-title">
  <div class="panel-head"><span id="category"></span><button aria-label="Close" class="close">×</button></div>
  <div class="content"></div>

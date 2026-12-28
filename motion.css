@@ -89,7 +89,7 @@ footer .signature{max-width:45%}
 }
 @media(max-width:360px){footer{gap:14px}footer .wordmark{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.scene{transform:none!important}}
-@media print{#loader,header,.controls{display:none}}
+@media print{#loader,header{display:none}}
 /* Hero and the work grid share the same viewport until the last scroll sample. */
 .scrub #home{position:relative;z-index:2;pointer-events:none;height:calc(100svh + var(--travel))}
 .scrub .hero{pointer-events:auto}
@@ -146,10 +146,6 @@ footer .signature{max-width:45%}
 #photos:active{cursor:grabbing}
 .slide{position:absolute;height:100%;top:0;left:0}
 .slide img{height:100%;width:calc(100% + 1px);max-width:none;object-fit:cover;object-position:center 39%;pointer-events:none}
-.controls{display:flex;gap:10px 25px;align-items:center;justify-content:center;flex-wrap:wrap;padding-block:24px}
-.controls button{min-height:44px;font-size:16px;font-weight:800}
-.controls button:hover{color:var(--violet)}
-.controls:not(:has(button:not([hidden]))){display:none}
 
 
 #lab{padding-top:max(95px,6vw)}
