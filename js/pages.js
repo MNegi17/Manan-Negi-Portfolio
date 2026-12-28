@@ -1,5 +1,14 @@
-// Keep browser history and native downloads intact. No game or scroll listeners.
+// Preserve the standalone preview when opening the HTML files directly.
 (()=>{
+ const local=location.protocol==='file:';
+ if(local){
+  const pages={'/myprofile':'profile.html','/game':'404.html','/arcade':'404.html#arcade'};
+  const portfolio=document.querySelector('main>section#home')?'':'index.html';
+  document.querySelectorAll('a[href^="/"]').forEach(a=>{
+   const path=a.getAttribute('href');
+   a.href=pages[path]||portfolio+'#'+(path.slice(1)||'home');
+  });
+ }
  document.getElementById('print-profile')?.addEventListener('click',()=>window.print());
  const simple=matchMedia('(prefers-reduced-motion:reduce)');
  let cover,leaving=false;
@@ -24,7 +33,8 @@
   const a=e.target.closest('a[href]');
   if(!a||simple.matches||e.defaultPrevented||e.button||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||a.hasAttribute('download')||a.target)return;
   const url=new URL(a.href);
-  if(url.protocol!==location.protocol||url.origin!==location.origin||url.pathname===location.pathname||!/(index|profile|404)\.html$/.test(url.pathname))return;
+  if(url.protocol!==location.protocol||url.origin!==location.origin||url.pathname===location.pathname)return;
+  if(!local&&!a.getAttribute('href').startsWith('/'))return;
   e.preventDefault();if(leaving)return;leaving=true;
   const overlay=curtain();
   overlay.animate([{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(74% at 50% 50%)'}],{duration:370,easing:'cubic-bezier(.58,0,.25,1)',fill:'both'}).onfinish=()=>{

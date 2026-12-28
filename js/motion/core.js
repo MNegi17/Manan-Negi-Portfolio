@@ -42,18 +42,43 @@ window.Motion=(()=>{
  };
  const modalObserver=new MutationObserver(api.lock);
  all('dialog').forEach(d=>modalObserver.observe(d,{attributes:true,attributeFilter:['open']}));
- api.go=el=>{
+ const local=location.protocol==='file:';
+ const sections=new Map(all('main>section[id]').map(el=>[el.id,el]));
+ function currentSection(){
+  const legacy=sections.get(location.hash.slice(1));
+  if(legacy&&!local){
+   const path=legacy===home?'/':'/'+legacy.id;
+   history.replaceState(history.state,'',path+location.search);
+  }
+  return legacy||sections.get(location.pathname.slice(1))||home;
+ }
+ const initial=currentSection();
+ api.deepLink=initial!==home;
+ api.go=(el,instant=false)=>{
   if(!el)return;
   el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
-  if(lenis)lenis.scrollTo(el,{duration:1.05,easing:t=>1-(1-t)**4});
-  else el.scrollIntoView({behavior:api.simple?'instant':'smooth'});
+  if(lenis)lenis.scrollTo(el,{immediate:instant,duration:1.05,easing:t=>1-(1-t)**4});
+  else el.scrollIntoView({behavior:instant||api.simple?'instant':'smooth'});
  };
+ // Wait for the work animation to reserve its scroll space before positioning a deep link.
+ if(api.deepLink)on(document,'DOMContentLoaded',()=>{
+  api.go(initial,true);
+  document.fonts.ready.then(()=>{
+   if(currentSection()===initial&&document.activeElement===initial)api.go(initial,true);
+  });
+ },{once:true});
+ on(window,'popstate',()=>{
+  const restore=()=>requestAnimationFrame(()=>api.go(currentSection(),true));
+  if(!menu.hidden&&api.closeMenu)api.closeMenu(restore);else restore();
+ });
  on(document,'click',e=>{
-  const a=e.target.closest('a[href^="#"]');
-  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
-  const el=document.getElementById(a.hash.slice(1));if(!el)return;
+  const a=e.target.closest('a[href]');
+  if(!a||a.target||a.hasAttribute('download')||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  const path=a.getAttribute('href');
+  if(!path.startsWith(local?'#':'/'))return;
+  const el=sections.get(path.slice(1)||'home');if(!el)return;
   e.preventDefault();
-  const navigate=()=>{if(location.hash!==a.hash)history.pushState(null,'',a.hash);api.go(el)};
+  const navigate=()=>{if(location.href!==a.href)history.pushState(null,'',a.href);api.go(el)};
   if(api.closeMenu&&a.closest('#menu'))api.closeMenu(navigate);else navigate();
  });
  function state(){

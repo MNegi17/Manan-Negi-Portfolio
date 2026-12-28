@@ -53,7 +53,7 @@ on(pan,'click',()=>{
 });
 if(!M.ready){loader.remove();return}
 if(!CSS.supports('mask-image','linear-gradient(90deg,black,transparent)'))solo.classList.add('fade-only');
-const skip=location.hash||M.simple||performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+const skip=M.deepLink||location.hash||M.simple||performance.getEntriesByType('navigation')[0]?.type==='back_forward';
 if(skip)loader.remove();
 const emergency=setTimeout(()=>{loader.remove();entrance?.progress(1)},5500);
 let entrance;
