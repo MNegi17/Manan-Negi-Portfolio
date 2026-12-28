@@ -1,6 +1,6 @@
 # Manan Negi | Portfolio
 
-[Visit my portfolio](https://manan-negi-portfolio.vercel.app/)
+[Visit my portfolio](https://manannegi.in/)
 
 Hi, I'm Manan, a Data Analyst and Automation Developer. I use SQL, Python, Power BI, and Power Automate to turn raw data into useful reports and automate repetitive work. I also build AI applications that help teams find answers in their data.
 
