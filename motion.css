@@ -33,6 +33,7 @@ html::-webkit-scrollbar{display:none}
 .stack{position:relative;display:inline-grid;vertical-align:top}
 .stack>*{grid-area:1/1}
 .stack .code,.alternate .data{visibility:hidden}
+.code [data-copy]:empty::before,.code[data-copy]::before{content:attr(data-copy)}
 .alternate .code{visibility:visible}
 .hero-copy #verb{display:grid;width:fit-content}
 .char,.letter{display:inline-block;position:relative;white-space:pre;vertical-align:top}

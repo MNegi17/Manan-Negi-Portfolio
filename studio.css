@@ -8,6 +8,7 @@ header>*{pointer-events:auto}
 .wordmark{display:inline-flex;font:900 clamp(30px,2.65vw,78px)/1 Mark,Arial,sans-serif;letter-spacing:-.074em;transform:scaleX(1.09);transform-origin:left}
 .cut{display:inline-grid;position:relative}
 .cut b{font-weight:inherit;grid-area:1/1;transition:transform .45s var(--sweep)}
+.cut b:empty::before{content:'N'}
 .cut b:first-child{clip-path:polygon(-10% -5%,115% -5%,115% 30%,-10% 71%)}
 .cut b:last-child{clip-path:polygon(-10% 70%,115% 29%,115% 105%,-10% 105%)}
 .signature:hover .cut b:first-child{transform:translate(-.03em,-.12em)}

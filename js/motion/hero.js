@@ -76,6 +76,10 @@ const split=(el)=>{
 split($('.shared'));
 all('.stack>.code,.stack>.data').forEach(row=>{
  const ink=row.querySelector('em');
+ if(row.dataset.copy){
+  row.prepend(document.createTextNode(row.dataset.copy));delete row.dataset.copy;
+  if(ink)ink.textContent=ink.dataset.copy;
+ }
  if(ink){const verb=document.createElement('span');verb.append(row.firstChild);row.prepend(verb);split(verb);split(ink)}
  else split(row)
 });

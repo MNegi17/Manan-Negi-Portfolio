@@ -48,6 +48,7 @@ function build(reset=false){
   slide.className='slide';slide.style.width=widths[i]+'px';
   if(empty)img.style.objectPosition=['67% 50%','56% 50%','18% 65%'][i];
   img.alt=p.caption||'Journey photograph '+(i+1);img.draggable=false;img.src=p.src;
+  if(p.width){img.width=p.width;img.height=p.height}
   if(j)slide.setAttribute('aria-hidden','true');
   slide.append(img);track.append(slide);
   panels.push({slide,left:period,width:widths[i]});period+=widths[i];
@@ -66,7 +67,7 @@ async function loadPhotos(items=[]){
  const loaded=await Promise.all(items.map(async p=>{
   const img=new Image();img.src=p.src;
   try{await img.decode()}catch{if(!img.naturalWidth)return null}
-  return {...p,ratio:img.naturalWidth/img.naturalHeight};
+  return {...p,width:img.naturalWidth,height:img.naturalHeight,ratio:img.naturalWidth/img.naturalHeight};
  }));
  entries=loaded.filter(Boolean);drift=0;press=null;build(true);
 }

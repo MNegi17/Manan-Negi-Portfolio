@@ -1,5 +1,6 @@
 # Local testing dependencies and generated canvas renders
 /.qa/
+/dist/
 
 # Local deployment credentials and settings
 .vercel/

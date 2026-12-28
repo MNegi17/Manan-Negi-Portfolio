@@ -49,7 +49,8 @@ const reveals=new IntersectionObserver(entries=>{
 },{threshold:.06});
 for(const [selector,pattern] of headings){
  const h=$(selector),lines=h.innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').toUpperCase().split('\n');
- h.setAttribute('aria-label',lines.join(' ').replace(/ +/g,' '));h.replaceChildren();
+ if(!h.hasAttribute('aria-label'))h.setAttribute('aria-label',lines.join(' ').replace(/ +/g,' '));
+ h.replaceChildren();
  let wanted=pattern;
  for(const str of lines){
   const line=document.createElement('span');line.className='type-line';line.setAttribute('aria-hidden','true');h.append(line);

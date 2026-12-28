@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Manan — Data Analyst &amp; Automation Developer</title>
-<meta name="description" content="Explore Manan’s interactive demos in data analytics, business intelligence, automation and AI. Try a dashboard, test an approval flow or clean a dataset.">
+<!-- metadata -->
+<title>Manan Negi | Data Analyst &amp; Automation Developer</title>
+<!-- end metadata -->
 <meta name="theme-color" content="#14071b">
 <link rel="icon" href="assets/icon.svg">
 <script>if(location.protocol!=='file:'){const font=document.createElement('link');Object.assign(font,{rel:'preload',href:'assets/barlow.woff2',as:'font',type:'font/woff2',crossOrigin:'anonymous'});document.head.append(font)}</script>
-<link rel="preload" href="assets/room.webp" as="image">
+<link rel="preload" href="assets/room.webp" as="image" fetchpriority="high">
+<noscript><style>html #loader{display:none}</style></noscript>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="motion.css">
@@ -37,9 +39,9 @@
   </defs>
 </svg>
 <a class="skip" href="/work">Skip to work</a>
-<div id="loader" aria-hidden="true"><span class="wordmark"><i>M</i><i>A</i><i class="cut"><b>N</b><b>N</b><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffadee"/><path stroke="#260344" stroke-width="4" d="M10 27V18M20 27V8M30 27V14"/></svg></i><i>A</i><i>N</i></span></div>
+<div id="loader" aria-hidden="true"><span class="wordmark"><i>M</i><i>A</i><i class="cut"><b>N</b><b></b><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffadee"/><path stroke="#260344" stroke-width="4" d="M10 27V18M20 27V8M30 27V14"/></svg></i><i>A</i><i>N</i></span></div>
 <header>
- <a href="/" aria-label="Manan home" class="signature"><span class="wordmark" aria-hidden="true">MA<span class="cut"><b>N</b><b>N</b></span>AN</span></a>
+ <a href="/" aria-label="Manan Negi home" class="signature"><span class="wordmark" aria-hidden="true">MA<span class="cut"><b>N</b><b></b></span>AN</span></a>
  <button id="menuButton" class="menu-button" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
   <span class="halves"><i></i><i></i></span>
   <span class="letters" aria-hidden="true"><b>M</b><b>E</b><b>N</b><b>U</b></span>
@@ -52,12 +54,12 @@
   <div class="hero">
     <div class="stage" aria-hidden="true">
       <div class="room-pan">
-        <div class="scene"><img src="assets/room.webp" alt="" fetchpriority="high" draggable="false"><img class="solo" src="assets/solo.webp" alt="" draggable="false"></div>
+        <div class="scene"><img src="assets/room.webp" width="1804" height="872" alt="" fetchpriority="high" draggable="false"><img class="solo" src="assets/solo.webp" width="1804" height="872" fetchpriority="low" alt="" draggable="false"></div>
       </div>
       <div class="light"></div>
     </div>
     <div class="hero-copy">
-      <h1 aria-label="I make data do the work."><span id="opening" class="line" aria-hidden="true"><span class="shared">I make </span><span class="stack"><span class="data">data</span><span class="code">code</span></span></span><span class="line stack" id="verb"><span class="data" aria-hidden="true">do the <em>work.</em></span><span class="code" aria-hidden="true">feel like <em>play.</em></span><button id="swap" aria-label="Work. Switch to play" aria-pressed="false"></button></span></h1>
+      <h1 aria-label="I make data do the work."><span id="opening" class="line" aria-hidden="true"><span class="shared">I make </span><span class="stack"><span class="data">data</span><span class="code" data-copy="code"></span></span></span> <span class="line stack" id="verb"><span class="data" aria-hidden="true">do the <em>work.</em></span><span class="code" aria-hidden="true" data-copy="feel like "><em data-copy="play."></em></span><button id="swap" aria-label="Work. Switch to play" aria-pressed="false"></button></span></h1>
       <p>Data analyst and automation developer<br>building dashboards, workflows and AI apps.</p>
     </div>
     <button id="reel" aria-label="Play project reel">
@@ -158,7 +160,7 @@
  <div class="sect-head"><h2>The lab<span>.</span></h2><p>Play with some messy data or help me squash a few bugs.</p></div>
  <div class="experiments">
   <button data-demo="3"><span class="lab-art"><span class="csv">.csv</span><span class="table-data">id, region, sales<br>01, North, 120<br>02, South, 86<br>03, West, 98</span></span><strong>Data Cleanup <span>↗</span></strong><small>Trim spaces and remove duplicate rows.</small></button>
-  <a href="/game"><span class="lab-art game"><img loading="lazy" src="assets/game.png" alt="Manan jumping over an error in Bug Run"></span><strong>Bug Run <span>↗</span></strong><small>Jump over errors and zap flying bugs.</small></a>
+  <a href="/game"><span class="lab-art game"><img loading="lazy" src="assets/game.png" width="1060" height="450" alt="Manan jumping over an error in Bug Run"></span><strong>Bug Run <span>↗</span></strong><small>Jump over errors and zap flying bugs.</small></a>
  </div>
 </section>
 <section id="contact">
@@ -198,7 +200,7 @@
 
    <small>© Manan Negi</small>
   </div>
-  <a class="arcade" href="/arcade" aria-label="Play Bug Run, the 404 game">
+  <a class="arcade" href="/arcade" aria-label="404 Play ↗ Bug Run">
    <svg viewBox="0 0 130 105" aria-hidden="true" stroke="#210544" stroke-width="4" stroke-linejoin="round">
     <g fill="#e7faff">
      <ellipse class="wing" cx="41" cy="31" rx="16" ry="29" transform="rotate(-37 41 31)"/>
