@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Manan — Data Analyst &amp; Automation Developer</title>
 <meta name="description" content="Explore Manan’s interactive demos in data analytics, business intelligence, automation and AI. Try a dashboard, test an approval flow or clean a dataset.">
-<meta name="theme-color" content="#210048">
+<meta name="theme-color" content="#14071b">
 <link rel="icon" href="assets/icon.svg">
 <script>if(location.protocol!=='file:'){const font=document.createElement('link');Object.assign(font,{rel:'preload',href:'assets/barlow.woff2',as:'font',type:'font/woff2',crossOrigin:'anonymous'});document.head.append(font)}</script>
 <link rel="preload" href="assets/room.webp" as="image">
@@ -224,6 +224,26 @@
  <div id="screen"></div>
  <div class="transport"><button id="prev" aria-label="Previous project">←</button><button id="hold">Pause</button><button id="forward" aria-label="Next project">→</button><button id="tryDemo">Open demo ↗</button></div>
 </dialog>
+<template id="contact-form">
+ <h2 id="panel-title">Say hello.</h2>
+ <p>Write a note, then review and send it in Gmail or your email app.</p>
+ <form id="mail">
+  <label for="sender">Your name</label>
+  <input id="sender" autocomplete="name" required maxlength="80">
+  <label for="subject">What are you working on?</label>
+  <input id="subject" required maxlength="100">
+  <label for="note">Message</label>
+  <textarea id="note" rows="3" required maxlength="1000"></textarea>
+  <div class="draft-actions">
+   <button type="submit" value="gmail" class="pill">Open Gmail ↗</button>
+   <button type="submit" value="app" class="pill">Open email app ↗</button>
+   <button type="submit" value="copy">Copy draft</button>
+  </div>
+  <p id="draft-status" role="status"></p>
+  <textarea id="draft-text" rows="4" aria-label="Draft to copy" readonly hidden></textarea>
+ </form>
+ <p>Or email <a href="mailto:manannegi17@gmail.com">manannegi17@gmail.com</a></p>
+</template>
 <dialog data-lenis-prevent id="panel" aria-labelledby="panel-title">
  <div class="panel-head"><span id="category"></span><button aria-label="Close" class="close">×</button></div>
  <div class="content"></div>

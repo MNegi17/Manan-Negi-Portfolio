@@ -1,5 +1,6 @@
 // Keep browser history and native downloads intact. No game or scroll listeners.
 (()=>{
+ document.getElementById('print-profile')?.addEventListener('click',()=>window.print());
  const simple=matchMedia('(prefers-reduced-motion:reduce)');
  let cover,leaving=false;
  function curtain(){

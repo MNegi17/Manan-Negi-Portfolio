@@ -102,8 +102,31 @@ function showPanel(source){
 all('[data-demo]').forEach(b=>b.onclick=()=>openDemo(+b.dataset.demo,b));
 $('#brief').onclick=()=>{
  $('#category').textContent='Contact Manan';
- $('.content').innerHTML='<h2 id="panel-title">Say hello.</h2><p>Write a short note and review it in your email app before sending.</p><form id="mail"><label for="sender">Your name</label><input id="sender" autocomplete="name" required maxlength="80"><label for="subject">What are you working on?</label><input id="subject" required maxlength="100"><label for="note">Message</label><textarea id="note" rows="4" required maxlength="1000"></textarea><button class="pill">Open email app ↗</button></form><p>Or email <a href="mailto:manannegi17@gmail.com">manannegi17@gmail.com</a></p>';
- $('#mail').onsubmit=e=>{e.preventDefault();location.href='mailto:manannegi17@gmail.com?subject='+encodeURIComponent($('#subject').value)+'&body='+encodeURIComponent($('#note').value+'\n\n'+$('#sender').value)};
+ $('.content').replaceChildren($('#contact-form').content.cloneNode(true));
+ const form=$('#mail'),actions=$('.draft-actions'),status=$('#draft-status'),fallback=$('#draft-text');
+ const recipient=$('.content a[href^="mailto:"]').getAttribute('href').slice(7);
+ if(matchMedia('(pointer:coarse)').matches)actions.prepend(actions.querySelector('[value="app"]'));
+ form.oninput=()=>{status.textContent='';fallback.hidden=true;fallback.value=''};
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const method=e.submitter?.value||actions.firstElementChild.value;
+  const subject=$('#subject').value.trim(),body=$('#note').value.trim()+'\n\n'+$('#sender').value.trim();
+  if(method==='gmail'){
+   const query=new URLSearchParams({view:'cm',fs:'1',to:recipient,su:subject,body});
+   window.open('https://mail.google.com/mail/?'+query,'_blank','noopener,noreferrer');
+  }else if(method==='app'){
+   location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  }else{
+   const draft='To: '+recipient+'\nSubject: '+subject+'\n\n'+body;
+   try{
+    await navigator.clipboard.writeText(draft);
+    status.textContent='Draft copied. Paste it into your email app to send.';
+   }catch{
+    status.textContent='Select and copy your draft below.';
+    fallback.value=draft;fallback.hidden=false;fallback.focus();fallback.select();
+   }
+  }
+ };
  showPanel();
 };
 const cinema=$('#cinema'),screenEl=$('#screen');

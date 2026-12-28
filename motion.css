@@ -17,6 +17,8 @@ html::-webkit-scrollbar{display:none}
 .room-pan{position:absolute;inset:0}
 .scene{overflow:hidden;width:max(100cqw,206.880734cqh);height:max(100cqh,48.337029cqw);left:96%;top:47%;translate:-96% -47%;filter:blur(1px) saturate(1.09)}
 @media(max-aspect-ratio:1/1){
+ /* Keep the browser canvas behind the gesture area the same colour as the room. */
+ html{background:#14071b}
  .room-pan{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
  .room-pan::-webkit-scrollbar{display:none}
  .scene{left:0;top:0;translate:none;filter:blur(.5px) saturate(1.08)}
@@ -26,7 +28,7 @@ html::-webkit-scrollbar{display:none}
 .stage .scene img{mask:none}
 .details{pointer-events:none}
 .hero-copy{width:85%;pointer-events:none}
-.hero-copy h1{width:fit-content;--eye:#31034f;--iris:#ffc400;--accent:var(--pink)}
+.hero-copy h1{width:fit-content;--eye:#31034f;--iris:#ffc400;--accent:var(--pink);-webkit-user-select:none;user-select:none}
 .hero-copy .line,.type-line{display:block;overflow:hidden;white-space:nowrap;padding:.055em .06em;margin:-.055em -.06em}
 .stack{position:relative;display:inline-grid;vertical-align:top}
 .stack>*{grid-area:1/1}
@@ -91,9 +93,9 @@ footer .signature{max-width:45%}
 @media(prefers-reduced-motion:reduce){.scene{transform:none!important}}
 @media print{#loader,header{display:none}}
 /* Hero and the work grid share the same viewport until the last scroll sample. */
-.scrub #home{position:relative;z-index:2;pointer-events:none;height:calc(100svh + var(--travel))}
+.scrub #home{position:relative;z-index:2;pointer-events:none;height:calc(var(--hero-height) + var(--travel))}
 .scrub .hero{pointer-events:auto}
-.scrub #work{position:relative;margin-top:-100svh;pointer-events:none;padding-top:clamp(78px,12svh,150px)}
+.scrub #work{position:relative;margin-top:calc(-1 * var(--hero-height));pointer-events:none;padding-top:clamp(78px,12svh,150px)}
 .scrub #work.settled{pointer-events:auto}
 .scrub .projects,.scrub article{position:relative}
 .scrub #work .sect-head{margin-bottom:4svh}
@@ -114,7 +116,7 @@ footer .signature{max-width:45%}
 .projects h3 button,.experiments strong{transition:color .35s,transform .4s var(--ease)}
 #panel.enhanced{position:fixed;inset:0;margin:auto;width:100%;max-width:none;height:100%;max-height:none;background:none;overflow:hidden;border-radius:0;animation:none}
 #panel.enhanced[open]{display:grid;place-items:center}
-.sheet{width:min(740px,94%);min-width:0;max-height:92dvh;background:var(--cream);border-radius:24px;overflow:auto;overscroll-behavior:contain}
+.sheet{width:min(740px,94%);min-width:0;max-height:92dvh;background:var(--cream);border-radius:24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#23074755 transparent}
 #panel .flight{position:absolute;inset:0 auto auto 0;pointer-events:none;transition:none;aspect-ratio:auto;clip-path:inset(0% 0% 0% 0% round 24px);border-radius:24px}
 #pointer,.ripple{position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:90}
 #pointer>div,.ripple{translate:-50% -50%;border-radius:50%;background:var(--gold);color:var(--ink);width:13px;height:13px;display:grid;place-content:center;text-align:center;box-shadow:0 0 0 1px #23074755;transition:width .26s var(--ease),height .26s var(--ease),scale .21s}
@@ -196,7 +198,7 @@ header.on-album:not(.navigating *) .menu-button{--surface:var(--cream);color:var
 @media(max-height:540px) and (orientation:landscape){#menu nav{padding-bottom:18px}}
 @media(max-width:800px){.wrap.end{padding-block:clamp(107px,15svh,160px) 40px;display:flex;flex-direction:column;justify-content:center}.end .contact-actions{margin-top:1em}}
 @media(max-width:430px){.hero-copy h1{font-size:11vw}.hero-copy p{font-size:clamp(14px,3.9vw,17px)}}
-@media(prefers-reduced-motion:reduce){.scrub #home{height:100svh}.scrub #work{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.scrub #home{height:var(--hero-height)}.scrub #work{margin:0 auto}}
 
 /* A single translucent surface on narrow screens. Desktop type sits directly on the site. */
 header{transition:opacity .3s,translate .4s var(--ease)}

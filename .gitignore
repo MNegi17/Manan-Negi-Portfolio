@@ -1,6 +1,12 @@
 # Local testing dependencies and generated canvas renders
 /.qa/
 
+# Local deployment credentials and settings
+.vercel/
+.env
+.env.*
+!.env.example
+
 # Private planning notes with contact details
 /Manan-portfolio-direction.md
 
