@@ -57,6 +57,8 @@ window.Motion=(()=>{
  api.go=(el,instant=false)=>{
   if(!el)return;
   el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
+  // Back/Forward can restore the native scroll position before Lenis receives its scroll event.
+  if(instant)lenis?.resize();
   if(lenis)lenis.scrollTo(el,{immediate:instant,duration:1.05,easing:t=>1-(1-t)**4});
   else el.scrollIntoView({behavior:instant||api.simple?'instant':'smooth'});
  };
