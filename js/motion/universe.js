@@ -2,6 +2,18 @@
  'use strict';
  const section=$('#universe'),sky=$('.cosmos'),canvas=$('.starlight'),ctx=canvas.getContext('2d');
  const floater=$('.drifter'),planet=$('.saturn'),moon=$('.moon'),header=$('header');
+ const profiles=$('.profiles');
+ if(profiles){
+  M.on(document,'keydown',event=>{
+   if(event.key==='Escape')for(const link of profiles.querySelectorAll('a:hover,a:focus-visible'))link.dataset.dismissed='';
+  });
+  for(const link of profiles.children){
+   const reset=()=>delete link.dataset.dismissed;
+   M.on(link,'blur',reset);
+   M.on(link,'pointerenter',reset);
+   M.on(link,'focus',reset);
+  }
+ }
  // Avoid painting the fixed wordmark over a heading or a second copy of the name.
  if(M.ready){
   const sync=s=>{

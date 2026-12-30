@@ -65,7 +65,7 @@ async function loadPhotos(items=[]){
   near.observe(album);M.cleanup(()=>near.disconnect());
  });
  const loaded=await Promise.all(items.map(async p=>{
-  const img=new Image();img.src=p.src;
+  const img=new Image();img.alt='';img.src=p.src;
   try{await img.decode()}catch{if(!img.naturalWidth)return null}
   return {...p,width:img.naturalWidth,height:img.naturalHeight,ratio:img.naturalWidth/img.naturalHeight};
  }));

@@ -248,7 +248,31 @@ header.docked:not(.navigating *):not(:focus-within)>*{pointer-events:none}
 .cosmos nav{display:flex;position:absolute;right:var(--edge);top:var(--edge);align-items:start;gap:clamp(28px,4vw,94px);justify-content:flex-start;width:auto}
 .cosmos nav div,.space-tools{display:grid;justify-items:start}
 .cosmos nav a,.space-tools a{display:flex;align-items:center;min-height:max(40px,2.1em);transition:translate .3s var(--ease),color .2s}
-.cosmos :is(nav a,.space-tools a):is(:hover,:focus-visible){color:var(--gold);translate:4px 0;text-decoration:none}
+.cosmos :is(nav div a,.space-tools a):is(:hover,:focus-visible){color:var(--gold);translate:4px 0;text-decoration:none}
+/* The transparent hit areas extend past the column edges to align the marks with the text. */
+.cosmos nav{width:fit-content}
+.profiles{position:absolute;top:calc(100% + 10px);left:-10px;right:-10px;min-width:176px;display:flex;justify-content:space-between}
+.cosmos .profiles a{position:relative;justify-content:center;width:44px;height:44px;min-height:44px;border-radius:10px;text-decoration:none}
+.profiles svg{width:24px;height:24px;fill:currentColor;transition:transform .24s var(--ease),color .22s,filter .24s}
+.profiles .linkedin{--accent:#62bdff}
+.profiles .github{--accent:white;--glow:#b098ff}
+.profiles .hackerrank{--accent:#52ea91}
+.profiles .codechef{--accent:#ffc183}
+.profiles .codechef svg{width:28px;height:28px}
+.profiles a span{position:absolute;z-index:1;top:100%;padding:6px 10px;border-radius:8px;background:#31165a;color:var(--cream);font-size:14px;line-height:1.3;opacity:0;transform:translateY(-4px);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.profiles a:first-child span{left:0}
+.profiles a:last-child span{right:0}
+.profiles a:focus-visible{outline:2px solid var(--cream);outline-offset:0}
+.profiles a:focus-visible svg{color:var(--accent)}
+.profiles a:focus-visible:not([data-dismissed]) span{opacity:1;visibility:visible;transform:none}
+@media(hover:hover) and (pointer:fine){
+ .profiles a:hover svg{color:var(--accent);transform:translateY(-4px) scale(1.1);filter:drop-shadow(0 1px 6px color-mix(in srgb,var(--glow,currentColor) 55%,transparent))}
+ .profiles a:hover:not([data-dismissed]) span{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+ .profiles:has(a:hover) a:not(:hover) span{visibility:hidden;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .profiles a:hover svg,.profiles a span,.profiles svg{transform:none;transition:none}
+}
 .space-tools{position:absolute;bottom:var(--edge);left:var(--edge)}
 .space-tools small{opacity:.74;margin-top:13px}
 .arcade{position:absolute;right:var(--edge);bottom:var(--edge);width:clamp(110px,8.4vw,185px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:.72em;border:.32em solid var(--cream);border-radius:50%;font:900 clamp(15px,1.08vw,23px)/1 Display;letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(140deg,#9b62fc,#5404c7);transition:scale .4s var(--ease),rotate .4s var(--ease)}
@@ -265,6 +289,7 @@ header.docked:not(.navigating *):not(:focus-within)>*{pointer-events:none}
  .cosmos{--edge:clamp(18px,4.5vw,34px);min-height:calc(100svh - var(--frame)*2);height:max(665px,calc(100svh - var(--frame)*2));font-size:clamp(15px,3.8vw,19px)}
  .cosmos .finish{font-size:clamp(33px,9.3vw,55px)}
  .cosmos nav{position:relative;inset:auto;gap:clamp(40px,12vw,115px);margin-top:18px}
+ .profiles{top:100%}
  .cosmos nav a{min-height:clamp(32px,4.35svh,46px)}
  .drifter{width:min(89vw,46svh);top:55%}
  .saturn{top:25%;left:auto;right:8%;width:11vw}
@@ -273,10 +298,13 @@ header.docked:not(.navigating *):not(:focus-within)>*{pointer-events:none}
  .arcade{width:clamp(96px,23vw,126px);font-size:clamp(13px,3.2vw,16px)}
  .space-tools a{min-height:40px}
 }
+@media(max-width:600px) and (orientation:portrait){
+ .drifter{width:min(89vw,42svh);top:max(55%,calc(245px + 22svh))}
+}
 @media(max-width:800px) and (orientation:portrait) and (max-height:720px){
  .cosmos{--edge:16px;height:max(528px,calc(100svh - 2 * var(--frame)))}
  .cosmos nav{margin-top:10px}.cosmos nav a{min-height:28px}
- .drifter{width:min(82vw,43svh);top:55%}
+ .drifter{width:min(82vw,40svh);top:calc(242px + 21svh)}
  .saturn{top:22%;right:9%}
  .moon{top:71%}
  .arcade{width:84px;font-size:12px}
@@ -291,5 +319,18 @@ header.docked:not(.navigating *):not(:focus-within)>*{pointer-events:none}
  .drifter{width:min(43vw,83svh)}
  .saturn{top:31%;left:12%;width:42px}
  .moon{top:65%;right:21%;width:24px}
+ .cosmos nav{column-gap:48px}
+ .cosmos nav div a{min-height:27px}
+ .profiles{top:100%;left:auto;right:-8px}
+ .profiles a span{font-size:12px;padding:4px 6px}
+}
+@media(max-width:700px) and (orientation:landscape){
+ .drifter{left:min(50%,calc(75% - 178px))}
+}
+@media(max-height:363px) and (orientation:landscape){
+ .cosmos{min-height:296px;--edge:12px}
+ .cosmos nav div a{min-height:24px}
+ .profiles{right:-6px}
+ .arcade{width:72px}
 }
 

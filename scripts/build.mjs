@@ -1,5 +1,6 @@
 import './check-csp.mjs';
-import { photos } from './gallery.mjs';
+import { sync } from './gallery.mjs';
+import { profileLinks } from './profiles.mjs';
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,10 +11,12 @@ const output=join(root,'dist');
 const preview=['preview','development'].includes(process.env.VERCEL_ENV)||process.argv.includes('--preview');
 const read=file=>readFileSync(join(root,file),'utf8');
 const files=new Map();
+const { photos, portrait } = sync();
 for(const page of pages){
   const html=read(page.file);
   if(!html.includes('<!-- metadata -->'))throw Error('Missing metadata marker in '+page.file);
-  files.set(page.file,html.replace(/<!-- metadata -->[\s\S]*?<!-- end metadata -->/,()=>head(page,preview)));
+  const document=html.replace(/<!-- metadata -->[\s\S]*?<!-- end metadata -->/,()=>head(page,preview,portrait));
+  files.set(page.file,document.replace('<!-- professional profiles -->',profileLinks));
 }
 files.set('robots.txt',robots);
 files.set('sitemap.xml',sitemap);

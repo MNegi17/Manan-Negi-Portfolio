@@ -1,3 +1,5 @@
+import { profiles } from './profiles.mjs';
+
 export const origin = 'https://manannegi.in';
 export const name = 'Manan Negi';
 const role = 'Data Analyst & Automation Developer';
@@ -20,8 +22,9 @@ const person = {
   '@type':'Person', ...id('person'), name, givenName:'Manan', familyName:'Negi',
   url:origin+'/', jobTitle:role,
   description:'Manan Negi builds interactive dashboards, automates business workflows and develops AI applications.',
-  knowsAbout:['Data analytics','Business intelligence','Power BI','SQL','Python','ETL','Power Automate','Workflow automation','AI applications'],
-  sameAs:['https://github.com/MNegi17','https://www.linkedin.com/in/manan-negi-556983224/']
+  knowsAbout:['Data analytics','Business intelligence','Power BI','Data visualization','Dashboard development','SQL','Python','ETL','Power Automate','Workflow automation','AI applications'],
+  mainEntityOfPage:{'@id':origin+'/myprofile#webpage'},
+  sameAs:profiles.map(profile=>profile.url)
 };
 const works = [
   ['margin-monitor','Margin Monitor','Power BI dashboard concept exploring sales, costs and gross margin on sample data.'],
@@ -31,9 +34,9 @@ const works = [
   '@type':'CreativeWork', ...id(slug), name, description, creator:id('person'), url:origin+'/work'
 }));
 
-export function graph(page) {
+export function graph(page,portrait) {
   const profile=page.path==='/myprofile', url=origin+page.path;
-  const website={'@type':'WebSite', ...id('website'),name,url:origin+'/',inLanguage:'en',publisher:id('person')};
+  const website={'@type':'WebSite', ...id('website'),name,alternateName:'Manan Negi Portfolio',url:origin+'/',inLanguage:'en',publisher:id('person')};
   const current={
     '@type':profile?'ProfilePage':'WebPage','@id':url+'#webpage',url,
     name:page.title,description:page.description,inLanguage:'en',
@@ -44,11 +47,17 @@ export function graph(page) {
   const image={'@type':'ImageObject',...id('illustration'),contentUrl:origin+'/assets/solo.webp',
     width:1804,height:872,caption:'Manan unwinding with a racing game beside his code editor'};
   if(!profile)current.image=id('illustration');
-  return {'@context':'https://schema.org','@graph':[person,website,current,...works,...(profile?[]:[image])]};
+  const identity={...person}, images=profile?[]:[image];
+  if(portrait){
+    identity.image=id('portrait');
+    images.push({'@type':'ImageObject',...id('portrait'),contentUrl:origin+'/'+portrait.src,
+      width:1440,height:1920,caption:portrait.caption});
+  }
+  return {'@context':'https://schema.org','@graph':[identity,website,current,...works,...images]};
 }
 
 const escape = s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-export function head(page,preview) {
+export function head(page,preview,portrait) {
   const {title,description,path}=page,url=origin+path;
   const meta={
     description,author:name,'application-name':name+' Portfolio',
@@ -71,7 +80,7 @@ export function head(page,preview) {
     '<link rel="canonical" href="'+url+'">',
     '<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">',
     ...Object.entries(meta).map(([key,value])=>'<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+escape(value)+'">'),
-    '<script type="application/ld+json">'+JSON.stringify(graph(page)).replaceAll('<','\\u003c')+'</script>'
+    '<script type="application/ld+json">'+JSON.stringify(graph(page,portrait)).replaceAll('<','\\u003c')+'</script>'
   ].join('\n');
 }
 

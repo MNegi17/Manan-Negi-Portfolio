@@ -14,7 +14,7 @@ window.journeyPhotos = [
   },
   {
     "src": "photos/04.webp",
-    "caption": "Manan standing beside a white horse in a field"
+    "caption": "A person standing beside a white horse in a field"
   },
   {
     "src": "photos/05.webp",
@@ -22,6 +22,6 @@ window.journeyPhotos = [
   },
   {
     "src": "photos/06.webp",
-    "caption": "Manan standing outside the Cognizant sign"
+    "caption": "Manan Negi beside the Cognizant sign"
   }
 ];

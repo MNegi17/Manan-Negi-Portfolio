@@ -5,10 +5,21 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages, name, origin, graph } from './seo.mjs';
+import { profiles, profileLinks } from './profiles.mjs';
+import { readGallery } from './gallery.mjs';
+
+const { photos, portrait }=readGallery();
+const destinations=profiles.map(p=>p.url);
+assert.equal(new Set(destinations).size,4);
+assert.deepEqual(profiles.map(p=>p.name),['LinkedIn','GitHub','HackerRank','CodeChef']);
+assert.equal(pages[0].title,'Manan Negi | Data Analyst & Automation Developer');
+assert.equal(pages[0].description,"Explore Manan Negi's portfolio featuring Power BI dashboards, Python and SQL data analytics, workflow automation, AI applications and interactive projects.");
+assert.deepEqual(pages.map(p=>p.path),['/','/myprofile']);
 
 const root=fileURLToPath(new URL('../dist/',import.meta.url));
 const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
 assert.equal(config.outputDirectory,'dist','Vercel must publish the generated SEO files from dist');
+assert.equal(config.buildCommand,'node scripts/build.mjs && node scripts/verify-seo.mjs');
 const base=process.argv.find(arg=>arg.startsWith('--url='))?.slice(6);
 const preview=['preview','development'].includes(process.env.VERCEL_ENV)||process.argv.includes('--preview');
 const sections=['/about','/work','/journey','/lab','/contact','/universe'];
@@ -87,14 +98,37 @@ for(const page of pages){
   assert.equal(field('og:image:height'),'630');
   assert.equal(field('twitter:card'),'summary_large_image');
   const json=one([...html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)].map(m=>JSON.parse(m[1])),'JSON-LD');
-  assert.deepEqual(json,graph(page));
+  assert.deepEqual(json,graph(page,portrait));
   const nodes=json['@graph'];
-  assert.equal(nodes.find(n=>n['@type']==='Person').name,name);
+  const person=one(nodes.filter(n=>n['@type']==='Person'),'Person');
+  assert.equal(person.name,name);
+  assert.equal(person['@id'],'https://manannegi.in/#person');
+  assert.deepEqual(person.sameAs,destinations);
+  assert.equal(nodes.find(n=>n['@type']==='WebSite').publisher['@id'],person['@id']);
+  assert.equal(nodes.find(n=>n['@id']===canonical+'#webpage')['@type'],page.path==='/'?'WebPage':'ProfilePage');
+  for(const work of nodes.filter(n=>n['@type']==='CreativeWork'))assert.equal(work.creator['@id'],person['@id']);
+  if(portrait){
+    const image=one(nodes.filter(n=>n['@id']===person.image['@id']),'Person image');
+    assert.equal(image.contentUrl,origin+'/'+portrait.src);
+    mime(await read('/'+portrait.src),/^image\/webp/);
+  }else assert(!person.image,'Do not associate an unconfirmed photograph');
   assert.equal(nodes.find(n=>n['@id']===canonical+'#webpage').mainEntity['@id'],origin+'/#person');
   assert.equal(new Set(nodes.map(n=>n['@id'])).size,nodes.length);
   const body=html.split('</head>')[1];
   for(const term of ['Power BI','Margin Monitor','Approval Flow','Ask Sales','Python','SQL'])assert(body.includes(term),term);
   if(page.path==='/'){
+    const footer=one([...body.matchAll(/<nav aria-label="Footer">([\s\S]*?)<\/nav>/g)].map(m=>m[1]),'footer');
+    assert(footer.includes(profileLinks()),'Missing or altered professional profile markup');
+    const links=tags(footer,'a').slice(-4);
+    assert.deepEqual(links.map(a=>a.href),destinations);
+    for(const [i,link] of links.entries()){
+      assert.equal(link.target,'_blank');
+      assert.equal(link.rel,'noopener noreferrer');
+      assert.equal(link['aria-label'],'Manan Negi on '+profiles[i].name+', opens in a new tab');
+    }
+    assert.deepEqual(tags(body,'a').filter(a=>/^https?:/.test(a.href)).map(a=>a.href),destinations);
+    for(const path of [...sections.filter(p=>p!=='/universe'),'/myprofile','/game','/arcade'])
+      assert(tags(body,'a').some(a=>a.href===path),'Missing navigation to '+path);
     assert.match(body,/Manan Negi home/);
     assert.match(body,/I make data do the work\./);
     assert.match(body,/class="wordmark" aria-hidden="true">MA<span class="cut"><b>N<\/b><b><\/b><\/span>AN/);
@@ -104,7 +138,7 @@ for(const page of pages){
     if(img.src==='assets/game.png'||img.loading==='lazy'&&img.src==='assets/solo.webp')assert(img.alt.trim().length>8);
     if(img.src==='assets/room.webp')assert(img.loading!=='lazy'&&img.fetchpriority==='high');
   }
-  for(const a of [...tags(html,'a'),...tags(html,'script'),...tags(html,'img'),...links]){
+  for(const a of [...tags(html,'a').filter(a=>page.path!=='/'||!destinations.includes(a.href)),...tags(html,'script'),...tags(html,'img'),...links]){
     const dest=a.src||a.href;
     if(!dest||/^(?:tel:|mailto:|#)/.test(dest))continue;
     const url=new URL(dest,canonical);
@@ -118,13 +152,22 @@ for(const path of sections){
   assert(item.data.equals((await read('/')).data),path+' must serve the same document');
   if(!preview)assert(!/noindex/i.test(item.headers.get('x-robots-tag')||''));
 }
-for(const path of ['/game','/arcade'])assert.match((await read(path)).data.toString(),/name="robots" content="noindex"/);
+function checkGame(item){
+  const html=item.data.toString();
+  assert.match(html,/name="robots" content="noindex"/);
+  assert.match(one(tags(html,'meta').filter(m=>m.name==='description').map(m=>m.content),'game description'),/Bug Run.*Manan Negi/);
+  assert.equal(tags(html,'h1').length,1);
+  assert.match(html,/<h1 id="game-title">Bug Run<\/h1>/);
+  assert.match(html,/<canvas id="stage"/);
+  for(const image of tags(html,'img'))assert('alt' in image);
+}
+for(const path of ['/game','/arcade'])checkGame(await read(path));
 for(const redirect of config.redirects){
   const r=await read(redirect.source,308);
   assert.equal(new URL(r.headers.get('location'),origin).pathname,redirect.destination);
 }
 const missing=await read('/random-invalid-page',404);
-if(base)assert.match(missing.data.toString(),/Bug Run/,'Keep the custom game on missing URLs');
+if(base)checkGame(missing);
 const robots=await read('/robots.txt'),sitemap=await read('/sitemap.xml');
 mime(robots,/^text\/plain(?:;|$)/);mime(sitemap,/^application\/xml(?:;|$)/);
 assert.equal(robots.data.toString().trim(),'User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml');
@@ -134,7 +177,12 @@ assert.match(xml,/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="ht
 const locations=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.deepEqual(locations,[origin+'/',origin+'/myprofile']);
 for(const loc of locations)await read(new URL(loc).pathname);
-for(const entry of JSON.parse((await read('/gallery.js')).data.toString().split('window.journeyPhotos = ')[1].trim().slice(0,-1)))assets.add('/'+entry.src);
+const entries=JSON.parse((await read('/gallery.js')).data.toString().split('window.journeyPhotos = ')[1].trim().slice(0,-1));
+assert.deepEqual(entries,JSON.parse(JSON.stringify(photos)),'Journey manifest');
+for(const entry of entries){
+  if(!entry.caption)console.warn('Review alternative text for new Journey photo:',entry.src);
+  assets.add('/'+entry.src);
+}
 for(const path of assets){
   const item=await read(path);
   if(path.endsWith('.css'))for(const match of item.data.toString().matchAll(/url\(['"]?(assets\/[^'")]+)/g))assets.add('/'+match[1]);
